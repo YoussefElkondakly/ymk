@@ -1,0 +1,19 @@
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Local env & editor
+.env
+.env.*
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
