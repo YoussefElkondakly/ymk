@@ -1,5 +1,4 @@
 import { ArrowRight, ChevronDown, Layers, Smartphone, Truck } from 'lucide-react';
-import { useState } from 'react';
 import { projects } from '../content';
 import type { Project, ProjectIcon } from '../content';
 import { Section } from '../components/ui/Section';
@@ -28,9 +27,7 @@ function DetailList({ title, items }: { title: string; items: string[] }) {
 }
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const [open, setOpen] = useState(false);
   const Icon = icons[project.icon];
-  const detailsId = `project-${project.id}-details`;
 
   return (
     <article
@@ -80,16 +77,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </dl>
       </div>
 
-      <div className="border-t border-line">
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={detailsId}
-          onClick={() => setOpen((value) => !value)}
-          className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-sm font-medium text-ink-muted transition-colors hover:text-ink sm:px-9"
-        >
+      {/* Native disclosure: works without JavaScript and find-in-page can open it. */}
+      <details id={`project-${project.id}-details`} className="group/details border-t border-line">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-sm font-medium text-ink-muted transition-colors hover:text-ink sm:px-9 [&::-webkit-details-marker]:hidden">
           <span>
-            {open ? 'Hide details' : 'Show details'}
+            <span className="group-open/details:hidden">Show details</span>
+            <span className="hidden group-open/details:inline">Hide details</span>
             <span className="sr-only"> for {project.name}</span>
             <span aria-hidden="true" className="ml-2 font-normal text-ink-subtle">
               Contributions · challenges · outcomes · stack
@@ -98,11 +91,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <ChevronDown
             size={18}
             aria-hidden="true"
-            className={`shrink-0 transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
+            className="shrink-0 transition-transform duration-300 group-open/details:rotate-180"
           />
-        </button>
+        </summary>
 
-        <div id={detailsId} hidden={!open} className="border-t border-line px-6 py-8 sm:px-9 sm:py-10">
+        <div className="border-t border-line px-6 py-8 sm:px-9 sm:py-10">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
             <DetailList title="What I contributed" items={project.contributions} />
             <div className="space-y-10">
@@ -130,7 +123,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             )}
           </div>
         </div>
-      </div>
+      </details>
     </article>
   );
 }

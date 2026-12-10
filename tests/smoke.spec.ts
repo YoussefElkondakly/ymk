@@ -98,18 +98,33 @@ test.describe('portfolio smoke', () => {
     await expect(page.locator('a[href="https://github.com/YoussefElkondakly"]').first()).toBeAttached();
   });
 
-  test('project details expand and collapse accessibly', async ({ page }) => {
+  test('project details expand and collapse', async ({ page }) => {
     await page.goto(HOME);
-    const toggle = page.getByRole('button', { name: /show details for lenkn/i });
-    await toggle.scrollIntoViewIfNeeded();
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     const details = page.locator('#project-lenkn-details');
-    await expect(details).toBeHidden();
+    const summary = details.locator('summary');
+    const body = details.getByText('270 of the framework’s first 311');
+    await summary.scrollIntoViewIfNeeded();
+    await expect(details).not.toHaveAttribute('open');
+    await expect(summary).toContainText('Show details');
+    await expect(body).toBeHidden();
 
-    await toggle.click();
-    await expect(page.getByRole('button', { name: /hide details for lenkn/i })).toHaveAttribute('aria-expanded', 'true');
-    await expect(details).toBeVisible();
-    await expect(details).toContainText('270 of the framework’s first 311');
+    await summary.click();
+    await expect(details).toHaveAttribute('open');
+    await expect(summary).toContainText('Hide details');
+    await expect(body).toBeVisible();
+
+    await summary.click();
+    await expect(details).not.toHaveAttribute('open');
+  });
+
+  test('prints every section in full', async ({ page }) => {
+    await page.goto(HOME);
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
+    await page.emulateMedia({ media: 'print' });
+    const hidden = await page.$$eval('[data-reveal]', (nodes) =>
+      nodes.filter((node) => getComputedStyle(node).opacity !== '1').length,
+    );
+    expect(hidden).toBe(0);
   });
 
   test('workflow lane filter toggles', async ({ page }) => {
@@ -192,5 +207,10 @@ test.describe('without JavaScript', () => {
       await expect(page.getByRole('heading', { level: 3, name })).toBeVisible();
     }
     await expect(page.locator('#case-e2e-foundation')).toContainText('270 of its first 311');
+
+    // Project details are native <details>, so they open without JavaScript.
+    const details = page.locator('#project-adtradeclub-details');
+    await details.locator('summary').click();
+    await expect(details.getByText('Ran performance tests with k6.')).toBeVisible();
   });
 });

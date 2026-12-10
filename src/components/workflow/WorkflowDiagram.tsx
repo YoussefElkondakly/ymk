@@ -63,24 +63,25 @@ export function WorkflowDiagram({ workflow }: { workflow: WorkflowContent }) {
             <ol className="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-line bg-surface p-2">
               {phase.stages.map((stage) => {
                 const style = laneStyles[stage.lead];
+                // Dimming changes borders, backgrounds and text tone only — text stays above WCAG AA contrast.
                 const dimmed = focusLane !== null && stage.lead !== focusLane && !stage.support?.includes(focusLane);
                 const isLead = focusLane === stage.lead;
                 return (
                   <li
                     key={stage.id}
-                    className={`rounded-[var(--radius-md)] border p-3.5 transition-[opacity,border-color,background-color] duration-300 ${
-                      isLead ? `${style.border} ${style.bg}` : 'border-line/70 bg-canvas/60'
-                    } ${dimmed ? 'opacity-30' : 'opacity-100'}`}
+                    className={`rounded-[var(--radius-md)] border p-3.5 transition-[border-color,background-color] duration-300 ${
+                      isLead ? `${style.border} ${style.bg}` : dimmed ? 'border-transparent bg-transparent' : 'border-line/70 bg-canvas/60'
+                    }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <h4 className="text-[0.9375rem] leading-snug font-medium">{stage.title}</h4>
-                      <span className={`mt-1.5 size-2 shrink-0 rounded-full ${style.dot}`} aria-hidden="true" />
+                      <h4 className={`text-[0.9375rem] leading-snug font-medium ${dimmed ? 'text-ink-muted' : 'text-ink'}`}>{stage.title}</h4>
+                      <span className={`mt-1.5 size-2 shrink-0 rounded-full ${dimmed ? 'bg-line-strong' : style.dot}`} aria-hidden="true" />
                     </div>
-                    <p className="mt-1.5 text-[0.8125rem] leading-snug text-ink-muted">{stage.summary}</p>
+                    <p className={`mt-1.5 text-[0.8125rem] leading-snug ${dimmed ? 'text-ink-subtle' : 'text-ink-muted'}`}>{stage.summary}</p>
                     <p className="mt-2.5 font-mono text-[0.6875rem] tracking-[0.06em] uppercase">
                       <span className={style.text}>{workflow.lanes[stage.lead].label}</span>
                       {stage.support && stage.support.length > 0 && (
-                        <span className="text-ink-subtle">
+                        <span className="text-ink-muted">
                           {' '}
                           · with {stage.support.map((lane) => (lane === 'human' ? 'me' : lane === 'ai' ? 'AI' : 'automation')).join(', ')}
                         </span>

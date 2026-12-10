@@ -20,19 +20,19 @@ export function Workflow() {
           </div>
         </div>
 
-        <a
-          href={`#${workflow.fieldNote.caseStudyId}`}
-          className="group flex flex-col justify-between gap-6 rounded-[var(--radius-lg)] border border-line bg-surface p-6 transition-colors hover:border-accent/50"
-        >
+        <div className="flex flex-col justify-between gap-6 rounded-[var(--radius-lg)] border border-line bg-surface p-6">
           <div>
             <h3 className="font-semibold">{workflow.fieldNote.title}</h3>
             <p className="mt-2 leading-relaxed text-ink-muted">{workflow.fieldNote.body}</p>
           </div>
-          <span className="inline-flex items-center gap-2 text-sm font-medium text-accent">
+          <a
+            href={`#${workflow.fieldNote.caseStudyId}`}
+            className="group inline-flex w-fit items-center gap-2 text-sm font-medium text-accent hover:underline hover:underline-offset-4"
+          >
             Read the case study
             <ArrowRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
-          </span>
-        </a>
+          </a>
+        </div>
       </div>
     </Section>
   );
