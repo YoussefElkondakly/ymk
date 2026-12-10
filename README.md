@@ -31,6 +31,7 @@ Requires Node 22+ (CI uses the version in `.nvmrc`) and pnpm 10.
 | `pnpm lint` | ESLint, including React Hooks and jsx-a11y rules |
 | `pnpm test:e2e` | Playwright smoke + accessibility tests (desktop and mobile) against the production build |
 | `pnpm verify` | All of the above, in CI order |
+| `pnpm test:live` | The same Playwright suite against the deployed site |
 | `pnpm assets` | Regenerate `og-image.png` and PNG icons from HTML |
 | `pnpm screenshots` | Capture desktop and mobile screenshots of a running preview |
 
@@ -79,6 +80,7 @@ See [`docs/DECISIONS.md`](docs/DECISIONS.md) for the reasoning behind these choi
 
 1. **verify**: install → typecheck → lint → build (with pre-render) → Playwright smoke + accessibility tests → upload the Pages artifact.
 2. **deploy**: publish to GitHub Pages, only if `verify` passed.
+3. **smoke-live**: run the same Playwright suite against <https://youssefelkondakly.github.io/ymk/>. A green build alone doesn't count as a successful deployment.
 
 Pull requests run `verify` only. Vite's `base` is `/ymk/`, and a test asserts that every local asset stays under it.
 
