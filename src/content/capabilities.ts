@@ -1,0 +1,70 @@
+import type { CapabilityGroup } from './types';
+
+export const capabilities: CapabilityGroup[] = [
+  {
+    id: 'backend',
+    title: 'Backend engineering',
+    description: 'APIs, business logic and data on Node.js and PostgreSQL.',
+    skills: ['NestJS', 'Node.js', 'TypeScript', 'PostgreSQL', 'REST APIs', 'GraphQL'],
+    evidence: ['Lenkn', 'Baianat'],
+  },
+  {
+    id: 'frontend',
+    title: 'Frontend engineering',
+    description: 'Product interfaces and progressive web apps in React.',
+    skills: ['React', 'TypeScript', 'Progressive web apps', 'Cross-browser behaviour'],
+    evidence: ['Lenkn'],
+  },
+  {
+    id: 'mobile',
+    title: 'Mobile development',
+    description: 'Cross-platform apps from feature work through store release configuration.',
+    skills: ['Flutter', 'Dart', 'Firebase push notifications', 'Deep linking', 'Localization', 'iOS & Android releases'],
+    evidence: ['MyTom'],
+  },
+  {
+    id: 'quality',
+    title: 'Quality engineering & test architecture',
+    description: 'Test foundations that other engineers can build on — and tests that are themselves tested.',
+    skills: [
+      'Jest',
+      'Supertest',
+      'Testcontainers',
+      'Playwright',
+      'Stryker mutation testing',
+      'k6 performance testing',
+      'Python concurrency testing',
+      'Visual regression',
+      'OpenAPI contract verification',
+    ],
+    evidence: ['Lenkn', 'AdTradeClub'],
+  },
+  {
+    id: 'delivery',
+    title: 'CI/CD & software delivery',
+    description: 'Pipelines and release processes that make quality checks part of shipping.',
+    skills: ['Jenkins', 'GitLab CI', 'Fastlane', 'Live smoke testing', 'QA pipeline integration'],
+    evidence: ['Lenkn', 'AdTradeClub', 'MyTom'],
+  },
+  {
+    id: 'product',
+    title: 'Requirements & product analysis',
+    description: 'Turning business needs into precise, buildable requirements — and checking they were built.',
+    skills: ['Product requirements', 'Logical data modelling', 'Requirements-gap analysis', 'Technical delivery coordination'],
+    evidence: ['Lenkn'],
+  },
+  {
+    id: 'architecture',
+    title: 'Software architecture',
+    description: 'Reasoning about structure, data consistency and concurrency before they become incidents.',
+    skills: ['Reusable test architecture', 'Data modelling', 'Multi-tenancy', 'Concurrency & financial consistency'],
+    evidence: ['Lenkn', 'AdTradeClub'],
+  },
+  {
+    id: 'ai',
+    title: 'AI-assisted engineering',
+    description: 'Structured, reviewed and accountable use of coding agents.',
+    skills: ['Claude Code', 'Codex', 'Cursor', 'Agent orchestration', 'Independent AI review', 'Human-in-the-loop approval'],
+    evidence: ['CI orchestration case study'],
+  },
+];
