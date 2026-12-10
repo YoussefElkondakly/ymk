@@ -5,7 +5,7 @@ import { ButtonLink } from '../components/ui/Button';
 
 function IdentityCard() {
   const rows: { term: string; value: string }[] = [
-    { term: 'Now', value: `${profile.currentRole.title}, ${profile.currentRole.organization} · since ${profile.currentRole.since}` },
+    { term: 'Now', value: `${profile.currentRole.organization}, since ${profile.currentRole.since}` },
     { term: 'Experience', value: profile.experienceSummary },
     { term: 'Education', value: `${profile.education.degree}, ${profile.education.institution} (${profile.education.year})` },
     { term: 'Based in', value: profile.location },
@@ -73,9 +73,9 @@ export function Hero() {
 
       <div className="container-page relative grid gap-14 pt-16 pb-20 sm:pt-24 sm:pb-28 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-center lg:gap-16 lg:pt-28">
         <div>
-          <p className="eyebrow flex items-center gap-2.5">
+          <p className="flex items-center gap-2.5 font-mono text-[0.8125rem] text-ink-muted">
             <span aria-hidden="true" className="inline-flex size-1.5 rounded-full bg-accent" />
-            {profile.title} · {profile.currentRole.organization}
+            Currently at {profile.currentRole.organization} · {profile.location}
           </p>
 
           <h1

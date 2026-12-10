@@ -18,8 +18,8 @@ export function Experience() {
       id="experience"
       index="02"
       label="Experience"
-      title="Two years of building, verifying and shipping."
-      intro="From a backend internship to product engineering across backend, frontend, mobile, quality and delivery."
+      title="From backend internship to product engineering."
+      intro="Backend, frontend, mobile, test architecture, delivery and requirements — and the products behind them."
     >
       <ol className="relative">
         {experience.map((entry, index) => {
@@ -50,11 +50,15 @@ export function Experience() {
                   </div>
                   <p className="mt-1 text-ink-muted">
                     <span className="text-ink">{entry.organization}</span>
-                    <span aria-hidden="true"> · </span>
-                    <span className="sr-only">, </span>
-                    {entry.organizationNote}
+                    {entry.organizationNote && (
+                      <>
+                        <span aria-hidden="true"> · </span>
+                        <span className="sr-only">, </span>
+                        {entry.organizationNote}
+                      </>
+                    )}
                   </p>
-                  <p className="mt-4 max-w-2xl leading-relaxed text-ink-muted">{entry.summary}</p>
+                  {entry.summary && <p className="mt-4 max-w-2xl leading-relaxed text-ink-muted">{entry.summary}</p>}
 
                   {entry.projectIds && (
                     <div className="mt-5 flex flex-wrap items-center gap-2">

@@ -52,11 +52,11 @@ export interface AboutContent {
 export interface ExperienceEntry {
   id: string;
   organization: string;
-  organizationNote: string;
+  organizationNote?: string;
   role: string;
   period: string;
   current?: boolean;
-  summary: string;
+  summary?: string;
   stack?: string[];
   projectIds?: string[];
   kind: 'work' | 'internship' | 'education';

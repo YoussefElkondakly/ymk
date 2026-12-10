@@ -10,7 +10,7 @@ export const projects: Project[] = [
       'A logistics platform with two very different users: operations staff working in an administration dashboard, and drivers using a progressive web app in the field.',
     roles: ['Full-stack engineering', 'Test architecture', 'Requirements'],
     highlights: [
-      { value: '270 / 311', label: 'framework files authored', detail: 'files, not individual test cases' },
+      { value: 'Full-stack', label: 'backend & frontend engineering', detail: 'NestJS, React, PostgreSQL' },
       { value: '36', label: 'requirements gaps found', detail: 'across 100+ audited implementation tasks' },
     ],
     contributions: [
@@ -45,8 +45,8 @@ export const projects: Project[] = [
       'A multi-tenant SaaS platform with subscriptions, payments, financial operations and third-party integrations — where tenant isolation and money handling leave no room for guesswork.',
     roles: ['Test architecture', 'Quality engineering', 'Performance & concurrency'],
     highlights: [
-      { value: 'From zero', label: 'frontend E2E & regression suite', detail: 'built from scratch' },
-      { value: '5 layers', label: 'of verification', detail: 'UI, backend, mutation, concurrency, load' },
+      { value: 'From scratch', label: 'frontend E2E & regression infrastructure', detail: 'Playwright and TypeScript' },
+      { value: 'Stryker · k6', label: 'mutation and performance testing', detail: 'plus Python-based concurrency tests' },
     ],
     contributions: [
       'Built frontend E2E and regression testing infrastructure from scratch.',
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     ],
     challenges: [
       'Multi-tenancy and authentication: every check has to respect tenant boundaries.',
-      'Financial logic and wallets must stay correct under concurrent operations.',
+      'Financial logic and wallet behaviour leave no room for approximate verification.',
       'Tests need to prove they catch faults, not just that they pass.',
     ],
     outcomes: [
@@ -76,11 +76,11 @@ export const projects: Project[] = [
     domain: 'Cross-platform mobile & web',
     icon: 'mobile',
     context:
-      'A cross-platform mobile and web application built with Flutter and Dart, released to iOS and Android and running on the web.',
+      'A cross-platform mobile and web application built with Flutter and Dart, targeting iOS, Android and the web.',
     roles: ['Mobile engineering', 'Release engineering'],
     highlights: [
-      { value: '3', label: 'target platforms', detail: 'iOS, Android and web' },
-      { value: '2', label: 'contribution flows', detail: 'authenticated and guest' },
+      { value: 'Mobile + web', label: 'production feature development', detail: 'Flutter and Dart' },
+      { value: 'Fastlane', label: 'iOS & Android release configuration', detail: 'with GitLab CI' },
     ],
     contributions: [
       'Developed production features for mobile and web.',

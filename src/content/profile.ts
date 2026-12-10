@@ -15,7 +15,7 @@ export const profile: Profile = {
     since: 'Feb 2025',
   },
   education: {
-    degree: 'BSc, Computers and Information Science',
+    degree: 'Bachelor’s, Computers and Information Science',
     institution: 'Mansoura University',
     year: '2023',
   },
@@ -25,7 +25,7 @@ export const profile: Profile = {
     linkedin: {
       label: 'LinkedIn',
       href: 'https://www.linkedin.com/in/youssef-elkondakly-386640250/',
-      handle: 'in/youssef-elkondakly',
+      handle: 'in/youssef-elkondakly-386640250',
     },
     github: {
       label: 'GitHub',
@@ -40,18 +40,18 @@ export const profile: Profile = {
 /** Proof points shown in the hero. Each one maps to a project contribution. */
 export const heroMetrics: Metric[] = [
   {
-    value: '270 / 311',
-    label: 'files I authored',
-    detail: 'of a reusable backend E2E testing framework’s first 311 test and supporting files, before broader team adoption',
+    value: 'Full-stack',
+    label: 'backend, frontend & mobile',
+    detail: 'NestJS, React and PostgreSQL on a logistics platform; Flutter on iOS, Android and web',
   },
   {
     value: '36',
-    label: 'requirements gaps',
-    detail: 'identified while auditing more than 100 implementation tasks',
+    label: 'requirements gaps found',
+    detail: 'while auditing more than 100 implementation tasks',
   },
   {
-    value: '3',
-    label: 'product platforms',
-    detail: 'logistics, multi-tenant SaaS, and cross-platform mobile & web',
+    value: '270 / 311',
+    label: 'test-framework files authored',
+    detail: 'of a reusable backend E2E framework’s first 311 files, before broader team adoption',
   },
 ];

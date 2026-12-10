@@ -24,7 +24,7 @@ export const about: AboutContent = {
         'A system is as correct as what has actually been checked. I prefer real dependencies, measured behaviour and tests that are themselves tested.',
       evidence: [
         { text: 'Backend E2E tests against real PostgreSQL via Testcontainers', href: '#case-e2e-foundation' },
-        { text: 'Mutation testing with Stryker; Python concurrency tests for financial logic', href: '#project-adtradeclub' },
+        { text: 'Mutation testing with Stryker; Python-based concurrency testing', href: '#project-adtradeclub' },
       ],
     },
     {
@@ -37,11 +37,11 @@ export const about: AboutContent = {
       ],
     },
     {
-      title: 'Ownership beyond the assignment',
+      title: 'Ownership and accountability',
       description:
-        'If something would make the whole team more effective, I would rather build it than wait for it to be assigned.',
+        'When I join a project I care about its success, and I try to contribute beyond my assigned responsibilities.',
       evidence: [
-        { text: 'Wrote 270 of the first 311 files of a shared E2E framework before team adoption', href: '#case-e2e-foundation' },
+        { text: 'Built the reusable backend E2E foundation the wider team adopted', href: '#case-e2e-foundation' },
         { text: 'Automated my own CI supervision loop with Playwright and Claude Code', href: '#case-ci-orchestration' },
       ],
     },

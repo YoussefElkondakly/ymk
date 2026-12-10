@@ -11,8 +11,8 @@ export const capabilities: CapabilityGroup[] = [
   {
     id: 'frontend',
     title: 'Frontend engineering',
-    description: 'Product interfaces and progressive web apps in React.',
-    skills: ['React', 'TypeScript', 'Progressive web apps', 'Cross-browser behaviour'],
+    description: 'Product interfaces in React, with attention to PWA and cross-browser behaviour.',
+    skills: ['React', 'TypeScript', 'PWA behaviour', 'Cross-browser investigation'],
     evidence: ['Lenkn'],
   },
   {
@@ -56,8 +56,8 @@ export const capabilities: CapabilityGroup[] = [
   {
     id: 'architecture',
     title: 'Software architecture',
-    description: 'Reasoning about structure, data consistency and concurrency before they become incidents.',
-    skills: ['Reusable test architecture', 'Data modelling', 'Multi-tenancy', 'Concurrency & financial consistency'],
+    description: 'Reasoning about structure, data and consistency — and designing the infrastructure that verifies them.',
+    skills: ['Reusable test architecture', 'Data model design', 'Concurrency & consistency analysis', 'Multi-tenant verification'],
     evidence: ['Lenkn', 'AdTradeClub'],
   },
   {

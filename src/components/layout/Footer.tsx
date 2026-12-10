@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="border-t border-line py-10">
       <div className="container-page flex flex-col gap-4 text-sm text-ink-subtle sm:flex-row sm:items-center sm:justify-between">
         <p>
-          © {__BUILD_YEAR__} {profile.name}. Built with React, TypeScript and Tailwind CSS — AI-assisted, human-reviewed.
+          © {__BUILD_YEAR__} {profile.name}. Built with React, TypeScript and Tailwind CSS.
         </p>
         <p className="flex flex-wrap gap-x-5 gap-y-2">
           <span>No cookies. No trackers.</span>

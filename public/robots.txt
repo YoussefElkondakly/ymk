@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://youssefelkondakly.github.io/ymk/sitemap.xml

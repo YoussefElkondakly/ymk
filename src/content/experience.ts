@@ -16,20 +16,18 @@ export const experience: ExperienceEntry[] = [
   {
     id: 'baianat',
     organization: 'Baianat',
-    organizationNote: 'Backend development internship',
     role: 'Backend Development Intern',
     period: 'May — Aug 2024',
     kind: 'internship',
-    summary: 'Backend development internship working with Node.js, NestJS, TypeScript, PostgreSQL, REST APIs and GraphQL.',
+    summary: 'Backend development with Node.js, NestJS, TypeScript, PostgreSQL, REST APIs and GraphQL.',
     stack: ['Node.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'REST APIs', 'GraphQL'],
   },
   {
     id: 'mansoura',
     organization: 'Mansoura University',
     organizationNote: 'Egypt',
-    role: 'BSc, Computers and Information Science',
+    role: 'Bachelor’s degree, Computers and Information Science',
     period: '2023',
     kind: 'education',
-    summary: 'Bachelor’s degree in Computers and Information Science.',
   },
 ];
