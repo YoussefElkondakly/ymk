@@ -41,8 +41,8 @@ The first version used a JavaScript toggle with `hidden`. Without JavaScript the
 ### D13 — Numbers only where the source has a number
 An independent review flagged highlight tiles like "3 platforms" and "5 layers": counts invented for display. **Decision:** tiles show a number only when the source states one (270/311, 36, 100+, ~4h). Everything else uses short text labels. The 270/311 figure appears in the hero and the case study, not in every section, so the site doesn't read as QA-only.
 
-### D15 — Deployment is verified on the live URL
-**Decision:** after `deploy`, a `smoke-live` job runs the full Playwright suite against the public URL (`LIVE_URL` mode in `playwright.config.ts`). **Consequence:** base-path, asset or hosting problems that only appear on GitHub Pages fail the pipeline visibly.
-
 ### D14 — Reduced motion and print are first-class
 **Decision:** `prefers-reduced-motion: reduce` turns off all transitions and animations site-wide, and print media forces every section visible. Both behaviours have regression tests.
+
+### D15 — Deployment is verified on the live URL
+**Decision:** after `deploy`, a `smoke-live` job runs the full Playwright suite against the public URL (`LIVE_URL` mode in `playwright.config.ts`). **Consequence:** base-path, asset or hosting problems that only appear on GitHub Pages fail the pipeline visibly.
