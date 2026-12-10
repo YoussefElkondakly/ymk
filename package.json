@@ -17,6 +17,7 @@
     "typecheck": "tsc -b --noEmit",
     "lint": "eslint .",
     "test:e2e": "playwright test",
+    "test:live": "LIVE_URL=https://youssefelkondakly.github.io playwright test",
     "verify": "pnpm typecheck && pnpm lint && pnpm build && pnpm test:e2e",
     "assets": "node scripts/generate-assets.mjs",
     "screenshots": "node scripts/screenshots.mjs"

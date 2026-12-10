@@ -4,7 +4,7 @@ const HOME = '/ymk/';
 const SECTIONS = ['about', 'experience', 'projects', 'case-studies', 'workflow', 'capabilities', 'contact'];
 
 /** Collects console errors, uncaught exceptions and failed same-origin requests. */
-function watchForProblems(page: Page) {
+function watchForProblems(page: Page, origin: string) {
   const problems: string[] = [];
   page.on('console', (msg) => {
     if (msg.type() === 'error') problems.push(`console: ${msg.text()}`);
@@ -12,7 +12,7 @@ function watchForProblems(page: Page) {
   page.on('pageerror', (error) => problems.push(`pageerror: ${error.message}`));
   page.on('requestfailed', (request) => problems.push(`requestfailed: ${request.url()}`));
   page.on('response', (response) => {
-    if (response.url().startsWith('http://localhost') && response.status() >= 400) {
+    if (response.url().startsWith(origin) && response.status() >= 400) {
       problems.push(`HTTP ${response.status()}: ${response.url()}`);
     }
   });
@@ -20,8 +20,8 @@ function watchForProblems(page: Page) {
 }
 
 test.describe('portfolio smoke', () => {
-  test('loads under the /ymk/ base path without errors or failed requests', async ({ page }) => {
-    const problems = watchForProblems(page);
+  test('loads under the /ymk/ base path without errors or failed requests', async ({ page, baseURL }) => {
+    const problems = watchForProblems(page, new URL(baseURL!).origin);
     await page.goto(HOME);
     await page.waitForLoadState('networkidle');
 
