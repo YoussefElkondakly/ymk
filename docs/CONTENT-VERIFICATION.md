@@ -1,66 +1,67 @@
 # Content verification
 
-Every factual claim on the site, where it appears, and its source.
+Every factual claim on the site, where it appears, and its source. Rule: **no claim without a source.**
 
-**Sources:** **B** = Youssef's master brief (2026-12-10). **P** = Youssef's own public LinkedIn post on CI orchestration (approved for use on 2026-12-10). **D** = owner decision recorded in DECISIONS.md (D8).
+**Sources:** **Brief**: the owner's written professional background (2026-12-10). **Post**: the owner's public LinkedIn post on CI orchestration. **Decision**: an owner decision recorded in [DECISIONS.md](DECISIONS.md).
 
-**Status:** ✅ stated in the source · 🟡 drafted framing derived from the source; Youssef to confirm or rewrite in his own words.
+**Status:** ✅ stated in the source · ✏️ framing or wording written for the site from the source, with no new facts added. It is open to refinement.
 
 ## Identity
 
-| Claim | Location | Source | Status |
+| Claim | Where | Source | Status |
 | --- | --- | --- | --- |
-| Youssef Elkondakly, Software Engineer, Egypt | Hero, meta, JSON-LD | B | ✅ |
-| BSc Computers and Information Science, Mansoura University, 2023 | Hero card, Experience | B | ✅ |
-| ~2 years of experience, including the Baianat internship | Hero card, Experience title | B | ✅ |
-| Software Engineer at CalibtOS GmbH since Feb 2025; German software development and consulting company | Hero, Experience | B, D | ✅ |
-| LinkedIn and GitHub URLs | Hero, Contact, meta | B | ✅ (LinkedIn blocks automated checks, so verify manually) |
-| No email shown | Contact | D | ✅ |
-| Ambition: technical depth plus consulting, product decisions, engineering leadership | About | B | ✅ |
+| Youssef Elkondakly · Software Engineer · Egypt | Hero, meta, JSON-LD | Brief | ✅ |
+| Hero line "Building reliable software, solving complex engineering problems, and turning business requirements into meaningful digital products." | Hero, meta, social image | Brief (suggested hero direction) | ✅ |
+| Bachelor's, Computers and Information Science, Mansoura University, 2023 | Hero card, Experience | Brief | ✅ |
+| ~2 years of experience, including the Baianat internship | Hero card | Brief | ✅ |
+| Software Engineer at CalibtOS GmbH since Feb 2025, a German software development and consulting company | Hero, Experience | Brief, Decision | ✅ |
+| LinkedIn `in/youssef-elkondakly-386640250` and GitHub `YoussefElkondakly` | Hero, Contact | Brief | ✅ |
+| Contact through LinkedIn and GitHub only (no email) | Contact | Decision | ✅ |
+| Ambition: deep technical work plus consulting, product decisions, engineering leadership | About | Brief | ✅ |
+| Cares about the success of projects he joins; contributes beyond assigned responsibilities | About | Brief | ✅ |
 
-## Metrics
+## Numbers
+
+Only numbers that appear in the sources are shown as numbers.
 
 | Claim | Source | Status |
 | --- | --- | --- |
-| 270 of the first 311 **files** (testing + supporting, not test cases), before broader team adoption | B | ✅ |
-| 100+ implementation tasks audited, 36 requirements gaps identified | B | ✅ |
-| 3 product platforms (Lenkn, AdTradeClub, MyTom) | B | ✅ |
-| "~4h" to merge three PRs manually | P ("nearly four hours") | ✅ |
-| AdTradeClub "5 layers of verification" (UI, backend, mutation, concurrency, load) | Count of B's listed activities | 🟡 |
-| MyTom "3 target platforms" (iOS, Android, web) and "2 contribution flows" | B | ✅ |
+| 270 of the first 311 **files** (testing + supporting, not test cases), before broader team adoption | Brief | ✅ |
+| 100+ implementation tasks audited, 36 requirements gaps identified | Brief | ✅ |
+| "~4h" to merge three pull requests manually | Post ("nearly four hours") | ✅ |
+
+Other highlight tiles ("Full-stack", "From scratch", "Stryker · k6", "Mobile + web", "Fastlane") are short labels for contributions listed in the brief, not metrics.
 
 ## Projects
 
-All contribution bullets in `src/content/projects.ts` restate the brief. Items to confirm:
+All contribution bullets in `src/content/projects.ts` restate the brief.
 
 | Item | Status |
 | --- | --- |
-| All three projects listed under the CalibtOS role in the Experience timeline (the brief implies but doesn't state that MyTom was at CalibtOS) | 🟡 |
-| "The hard parts" (challenges) wording for each project: derived from the listed investigation areas | 🟡 |
-| CalibtOS summary includes "delivery coordination" (from the positioning list) | 🟡 |
+| Lenkn, AdTradeClub and MyTom listed under the CalibtOS role (the brief lists them as current-employment projects) | ✅ |
+| "The hard parts": one line per area the brief says was investigated or verified | ✏️ |
 
 ## Case studies
 
-| Case study | Status |
+| Section | Status |
 | --- | --- |
-| Reusable backend E2E foundation: problem, investigation, implementation and verification restate B | ✅ |
-| Same: rationale for Supertest-over-HTTP and Testcontainers-over-mocks (general engineering reasoning for the chosen tools) | 🟡 |
-| Same: both "Lessons learned" lines are drafted | 🟡 |
-| CI orchestration: problem, decisions, implementation and the "reclaim my time" lesson restate P | ✅ |
-| Same: "Why it mattered", "Verification" and the second lesson are drafted | 🟡 |
+| E2E foundation: problem, investigation, implementation, verification | ✅ Brief |
+| E2E foundation: rationale for HTTP-level tests (Supertest) and real PostgreSQL (Testcontainers) | ✏️ the reasoning behind the tools the brief names |
+| E2E foundation: lessons learned | ✏️ |
+| CI orchestration: problem, decisions, implementation, first lesson | ✅ Post |
+| CI orchestration: why it mattered, verification, second lesson | ✏️ derived from the post |
 
 ## AI workflow
 
 | Item | Status |
 | --- | --- |
-| The 12 stages and the Claude Code / Codex / Cursor tool list | ✅ B |
-| Accountability statement | ✅ B |
-| Lane assignment per stage (human-led / AI-led / automated) and one-line stage summaries | 🟡 |
+| The 12 stages, tools (Claude Code, Codex, Cursor), accountability statement | ✅ Brief |
+| Grouping into five phases; lane per stage (human-led / AI-led / automated); stage one-liners | ✏️ |
 
-## Principles (About section)
+## Principles (About)
 
-Principle titles and descriptions are drafted from B's values list. Every evidence bullet links to a ✅ fact above.
+Titles and descriptions restate values from the brief. Every evidence bullet links to a ✅ fact above.
 
-## Not on the site, on purpose
+## Deliberately absent
 
-No CV download (no approved public CV yet) · no photo · no email · no testimonials · no client logos · no internal agent configuration, prompts or company workflow details.
+No CV download (no approved public CV yet) · no photo · no email · no testimonials · no client logos · no internal agent configurations, prompts or company workflow details.

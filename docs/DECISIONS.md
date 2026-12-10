@@ -23,8 +23,8 @@ Client-only rendering would ship an empty `<div id="root">` to crawlers, link-pr
 ### D7 — Self-hosted fonts
 **Decision:** Geist / Geist Mono via Fontsource, bundled by Vite. **Consequence:** no third-party font requests (privacy, no layout shift from late CDN loads); `unicode-range` means only the Latin subset downloads.
 
-### D8 — Real client names, named employer, no email
-Reviewed with Youssef on 2026-12-10: product names (Lenkn, AdTradeClub, MyTom) and employer (CalibtOS GmbH) are shown; contact is LinkedIn and GitHub only; the CI-orchestration LinkedIn post may be used as a case study.
+### D8 — Named products and employer, no email
+Decided by the owner on 2026-12-10. Product names (Lenkn, AdTradeClub, MyTom) and the employer (CalibtOS GmbH) are shown. Contact is LinkedIn and GitHub only. The public CI-orchestration LinkedIn post may be used as a case study.
 
 ### D9 — Commit identity
 **Decision:** this repository uses the GitHub no-reply address for commits (repo-local git config), never a work email.
@@ -34,3 +34,12 @@ Reviewed with Youssef on 2026-12-10: product names (Lenkn, AdTradeClub, MyTom) a
 
 ### D11 — Dark theme only in V1
 **Decision:** ship a polished dark theme rather than two half-finished themes. A light theme is on the roadmap.
+
+### D12 — Native `<details>` for project disclosure
+The first version used a JavaScript toggle with `hidden`. Without JavaScript the details were unreachable, and find-in-page couldn't open them. **Decision:** use `<details>/<summary>`. **Consequence:** the content is in the pre-rendered HTML, works without JavaScript, and screen readers expose its expanded state natively.
+
+### D13 — Numbers only where the source has a number
+An independent review flagged highlight tiles like "3 platforms" and "5 layers": counts invented for display. **Decision:** tiles show a number only when the source states one (270/311, 36, 100+, ~4h). Everything else uses short text labels. The 270/311 figure appears in the hero and the case study, not in every section, so the site doesn't read as QA-only.
+
+### D14 — Reduced motion and print are first-class
+**Decision:** `prefers-reduced-motion: reduce` turns off all transitions and animations site-wide, and print media forces every section visible. Both behaviours have regression tests.

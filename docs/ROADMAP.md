@@ -7,8 +7,8 @@ V1 is deliberately small. Everything below is **documented, not implemented**.
 - [ ] Public CV PDF → set `profile.cv`; the download button appears automatically.
 - [ ] Optional profile photo → set `profile.photo`.
 - [ ] Project screenshots or diagrams, where client approval allows.
-- [ ] Youssef to confirm or rewrite the drafted case-study wording (see CONTENT-VERIFICATION.md).
-- [ ] A third case study: requirements-gap analysis (100+ tasks → 36 gaps), once the process can be described in his own words.
+- [ ] Refine the ✏️ wording in CONTENT-VERIFICATION.md (case-study lessons, workflow lane assignments) in the owner's own voice.
+- [ ] A third case study: requirements-gap analysis (100+ tasks → 36 gaps).
 
 ## V2 — AI orchestration as the signature feature
 

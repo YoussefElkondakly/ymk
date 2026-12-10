@@ -49,16 +49,18 @@ Gradients are limited to one very faint radial glow in the hero and the masked g
 ## Motion
 
 - CSS only in V1. Scroll reveal (`opacity` + 14px `translateY`, 700ms ease-out) applies **only** to elements below the fold after hydration, so content never disappears without JavaScript.
-- `prefers-reduced-motion: reduce` disables reveal, smooth scrolling and transitions on reveal targets.
+- `prefers-reduced-motion: reduce` turns off scroll reveal, smooth scrolling and every transition and animation, site-wide.
+- Print media always shows every section.
+- Workflow lane filter: dimmed stages lose their border, background and lane dot, but the text stays at AA contrast. Opacity is never used to dim text.
 - Motion (the library) is reserved for V2's animated agent communication, where sequencing justifies it.
 
 ## Accessibility rules
 
 - Visible focus ring (`2px` accent, `3px` offset) on every interactive element.
 - Skip link, landmark navigation, one `h1`, ordered heading levels.
-- Disclosure buttons use `aria-expanded` and `aria-controls`; lane filters use `aria-pressed`.
+- Project details use native `<details>/<summary>`. Lane filters are toggle buttons with `aria-pressed`.
 - External links announce "(opens in a new tab)".
-- Automated axe-core WCAG 2.1 A/AA audit in CI.
+- Automated axe-core WCAG 2.1 A/AA audit in CI, with all details expanded and with each workflow lane highlighted.
 
 ## Profile photo (optional)
 
