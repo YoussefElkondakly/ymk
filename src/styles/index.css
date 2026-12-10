@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens — see docs/DESIGN-SYSTEM.md.
+ * Every colour, font and radius used by components comes from here.
+ */
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Surfaces */
+  --color-canvas: #0a0b0d;
+  --color-surface: #111316;
+  --color-surface-raised: #16191d;
+  --color-line: #22262c;
+  --color-line-strong: #30353d;
+
+  /* Text */
+  --color-ink: #eceef1;
+  --color-ink-muted: #a3aab4;
+  --color-ink-subtle: #7d858f;
+
+  /* Accent — the "human" colour. Used sparingly for actions, focus and ownership. */
+  --color-accent: #f2b45a;
+  --color-accent-ink: #1a1206;
+  --color-accent-soft: rgb(242 180 90 / 0.12);
+
+  /* Responsibility lanes (workflow diagram) */
+  --color-human: #f2b45a;
+  --color-ai: #a3adff;
+  --color-automation: #63d4b3;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html {
+    background-color: var(--color-canvas);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Sections sit below a sticky header */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[0.75rem] font-medium tracking-[0.14em] text-ink-subtle uppercase;
+  }
+
+  /* Faint engineering grid used behind the hero */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+}
+
+/*
+ * Scroll reveal. Elements are only hidden after JavaScript has decided they are
+ * below the fold (see useRevealOnScroll), so content never disappears when
+ * JavaScript fails or the user prefers reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal='pending'] {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  [data-reveal='shown'] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 700ms var(--ease-out-soft),
+      transform 700ms var(--ease-out-soft);
+  }
+}
